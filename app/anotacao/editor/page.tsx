@@ -70,6 +70,11 @@ export default function NovaAnotacaoPage() {
       alert("Por favor, informe o título da nota");
       return;
     }
+
+    if (materiaSelecionada === 0) {
+      alert("Nenhuma matéria está cadastrada")
+    }
+
     if (!materiaSelecionada) {
       alert("Por favor, selecione uma matéria");
       return;
@@ -112,7 +117,6 @@ export default function NovaAnotacaoPage() {
             <ArrowLeft size={20} />
           </a>
         </div>
-        {/* <h2 className="notas-header-title">Olá, {aluno?.nome}!</h2> */}
       </header>
       <section className="nota-editor-section">
         <div id="editor-nota-wrapper">
@@ -122,11 +126,12 @@ export default function NovaAnotacaoPage() {
             value={materiaSelecionada}
             onChange={(e) => setMateriaSelecionada(Number(e.target.value))}
           >
-            {materias.map((m) => (
+            {materias.length && materias.map((m) => (
               <option key={m.id} value={m.id}>
                 {m.nome}
               </option>
             ))}
+            {!materias.length && <option key={0} value={0}>{"Nenhuma matéria cadastrada"}</option>}
           </select>
 
           <label htmlFor="nota-titulo" className="nota-titulo-label">
@@ -148,7 +153,7 @@ export default function NovaAnotacaoPage() {
             onChangeText={(value: string) => setTexto(value)}
           />
 
-          <button className="nota-salvar-btn" onClick={handleSave}>
+          <button disabled={!materias.length || !materiaSelecionada || !titulo || !texto} className="nota-salvar-btn" onClick={handleSave}>
             <Save size={20} /> Salvar anotação
           </button>
 

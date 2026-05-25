@@ -97,7 +97,14 @@ export default function MateriaNotasPage({ }: MateriaNotasProps) {
 
         
         {filteredNotas.map(n => {
-          const formatTexto = n.texto?.substring(0, 200) + "..." || '';
+          let formatTexto = n.texto?.substring(0, 200) + "..." || '';
+          formatTexto = formatTexto
+            .replace(/<img[^>]*>/gi, "[IMAGEM] ")
+            .replace(
+              /(?:^|\n)\|[^\n]*\|\r?\n\|[ \t]*:?---:?[ \t]*(?:\|[ \t]*:?---:?[ \t]*)*\|\r?\n(?:\|[^\n]*\|\r?\n?)+/gm,
+              "\n[Tabela removida]\n"
+            );
+
           return (
           <div key={n.id} className="notas-card" onClick={() => {redirect(`/anotacao/editor?notaId=${n.id}`)}}>
             <div className="notas-card-lateral" style={{backgroundColor: materia.cor}}></div>

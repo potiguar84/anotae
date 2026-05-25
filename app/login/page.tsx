@@ -127,7 +127,7 @@ export default function LoginPage() {
           {/* Botão Entrar */}
           <button
             type="submit"
-            className="h-11 rounded-md bg-[#675AF6] hover:bg-[#5647E0] font-medium text-white text-base transition"
+            className="h-11 rounded-md bg-[#675AF6] hover:bg-[#5647E0] font-medium text-white text-base transition text-center"
           >
             Entrar
           </button>

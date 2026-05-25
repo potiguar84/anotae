@@ -8,6 +8,7 @@ export interface Aluno {
   id?: number;
   nome: string;
   email: string;
+  curso?: string;
   senhaHash: string;
   dataCadastro?: Date;
 }
@@ -19,8 +20,8 @@ class AlunoService {
   /**
    * Cria um novo aluno na base de dados.
    */
-  async criarAluno({ nome, email, senhaHash }: Omit<Aluno, "id" | "dataCadastro">): Promise<number> {
-    const [id] = await db("aluno").insert({ nome, email, senhaHash }).returning("id");
+  async criarAluno({ nome, email, senhaHash, curso }: Omit<Aluno, "id" | "dataCadastro">): Promise<number> {
+    const [id] = await db("aluno").insert({ nome, email, senhaHash, curso }).returning("id");
     return typeof id === "object" && id.id ? id.id : id;
   }
 
@@ -30,7 +31,7 @@ class AlunoService {
   async buscarAlunoPorId(id: number): Promise<Aluno | undefined> {
     return db("aluno")
       .where({ id })
-      .first<Aluno | undefined>("id", "nome", "email", "dataCadastro");
+      .first<Aluno | undefined>("id", "nome", "email", "dataCadastro", "curso");
   }
 
   /**

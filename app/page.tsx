@@ -5,10 +5,10 @@ import "./style.css";
 
 import { MateriaComNotas } from "@/services/MateriaService";
 import { format } from "date-fns";
-import { Bell, BookOpen, Search, User } from "lucide-react";
+import { BookOpen, Search, User } from "lucide-react";
+import { redirect } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ProtectedRoute } from "./components/ProtectedRoute";
-import { redirect } from "next/navigation";
 
 function Card({ color, icon, title, desc, diasSemana, lastDate, onClick }: {
   color: string,
@@ -150,7 +150,8 @@ export default function Home() {
       {/* Notes/Resumo Cards */}
       <div id="cards-container">
         <div id="cards-wrap">
-          {materiasFiltradas.map((m) => {
+          {!materiasFiltradas.length && <h4>Nenhuma matéria cadastrada</h4>}
+          {!!materiasFiltradas.length && materiasFiltradas.map((m) => {
             const ultimaNota =
               m.notas && m.notas.length > 0
                 ? m.notas.reduce((max, item) =>
@@ -162,7 +163,7 @@ export default function Home() {
               <Card
                 key={m.id}
                 color={m.cor ?? "#CCCCCC"}
-                icon={<BookOpen color="#fff" />}
+                icon={m.nome[0].toUpperCase()}
                 title={{ subject: m.nome, name: ultimaNota.titulo ?? "Professor" }}
                 desc={ultimaNota.texto}
                 lastDate={format(new Date(ultimaNota.dataCriacao), "dd/MM/yyyy")}

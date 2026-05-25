@@ -51,8 +51,8 @@ export default function MateriaPage() {
   const [materias, setMaterias] = useState<MateriaComNotas[]>([]);
   const [showNovaMateria, setShowNovaMateria] = useState(false);
   const [novaMateria, setNovaMateria] = useState<MateriaComNotas>(materiaInitialValue);
-
-  const alunoId = Number(localStorage.getItem("alunoId") || "0");
+  let alunoId: any = localStorage.getItem("alunoId") || "0"
+  alunoId = Number(alunoId);
 
   if (alunoId === 0 ) {
     localStorage.clear();
@@ -278,7 +278,7 @@ export default function MateriaPage() {
                     className="materia-color"
                     style={{ backgroundColor: m.cor ?? "#ccc" }}
                   >
-                    M
+                    {m.nome[0].toUpperCase()}
                   </div>
                   <div className="materia-text">
                     <div className="materia-nome">{m.nome}</div>

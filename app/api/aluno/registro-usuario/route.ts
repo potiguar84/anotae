@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
     const senhaHash = await bcrypt.hash(senha, 10);
 
     // cria aluno (retorno será id)
-    const id = await AlunoService.criarAluno({ nome, email, senhaHash });
+    const id = await AlunoService.criarAluno({ nome, email, senhaHash, curso });
 
     return NextResponse.json({ success: true, id, curso });
   } catch (e: any) {

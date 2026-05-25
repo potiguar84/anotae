@@ -8,6 +8,7 @@ export async function up(knex: Knex): Promise<void> {
     t.string("nome").notNullable();
     t.string("email").unique().notNullable();
     t.string("senhaHash").notNullable();
+    t.string("curso").notNullable();
     t.timestamp("dataCadastro").defaultTo(knex.fn.now());
   });
 

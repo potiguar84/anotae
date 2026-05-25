@@ -95,10 +95,12 @@ export type EditorHandle = {
 const Editor = forwardRef<EditorHandle, { onChangeText: (t: string) => void; value: string }>(
   ({ onChangeText, value }, ref) => {
     const editorRef = useRef<MDXEditorMethods>(null);
-    useEffect(() => {console.log("ATUALIZADO"); editorRef?.current?.setMarkdown(value || "")}, [value])
 
+    useEffect(() => editorRef?.current?.setMarkdown(value || ""), [value])
+    
     const onChangeMarkdown = () => onChangeText(editorRef?.current?.getMarkdown()!)
-
+    
+    console.log({value}, editorRef?.current?.getMarkdown())
     return (
       <section id="editor-container">
         <MDXEditor
