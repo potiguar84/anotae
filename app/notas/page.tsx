@@ -64,7 +64,7 @@ export default function NotasPage() {
         <div id="notas-cards-container">
           <div id="cards-wrap">
             {filteredNotas.map(n => (
-              <div key={n.id} className="notas-card" onClick={() => {window.location.href = `/anotacao/editor?notaId=${n.id}`}}>
+              <div key={n.id} className="notas-card" onClick={() => {redirect(`/anotacao/editor?notaId=${n.id}`)}}>
                 <div className="notas-card-lateral" />
                 <div className="notas-card-body">
                   <div className="notas-card-title">{n.titulo}</div>

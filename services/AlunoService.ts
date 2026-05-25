@@ -25,6 +25,15 @@ class AlunoService {
   }
 
   /**
+   * Busca as informações do aluno pelo ID.
+   */
+  async buscarAlunoPorId(id: number): Promise<Aluno | undefined> {
+    return db("aluno")
+      .where({ id })
+      .first<Aluno | undefined>("id", "nome", "email", "dataCadastro");
+  }
+
+  /**
    * Faz login, valida senha e grava token no banco.
    */
   async login(email: string, senha: string): Promise<{ token: string; expiresAt: Date; alunoId: number, aluno: any }> {

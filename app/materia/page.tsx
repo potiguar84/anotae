@@ -5,6 +5,7 @@ import { ArrowLeft, MoreVertical, Database, Brain, Code, GitBranch, Calculator }
 import "./page.css";
 import { DiaSemana, MateriaComNotas } from "@/services/MateriaService";
 import { ProtectedRoute } from "../components/ProtectedRoute";
+import { redirect } from "next/navigation";
 
 const colors = [
   { id: "purple", color: "#675AF6" },
@@ -268,7 +269,7 @@ export default function MateriaPage() {
                 className="materia-item"
                 style={{ cursor: "pointer" }}
                 onClick={() =>
-                  window.location.href = `/materia/${m.id}/notas?alunoId=${m.alunoId}`
+                  redirect(`/materia/${m.id}/notas?alunoId=${m.alunoId}`)
                 }
                 title={`Ver notas de ${m.nome}`}
               >

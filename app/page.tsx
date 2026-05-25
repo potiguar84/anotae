@@ -8,6 +8,7 @@ import { format } from "date-fns";
 import { Bell, BookOpen, Search, User } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ProtectedRoute } from "./components/ProtectedRoute";
+import { redirect } from "next/navigation";
 
 function Card({ color, icon, title, desc, diasSemana, lastDate, onClick }: {
   color: string,
@@ -117,8 +118,13 @@ export default function Home() {
       {/* Top bar */}
       <div id="top-bar">
         <div>
-          <Bell />
-          <User />
+          <button
+            onClick={() => (redirect("/usuario"))}
+            style={{ background: "none", border: "none", padding: 0, cursor: "pointer" }}
+            aria-label="Ir para página do usuário"
+          >
+            <User />
+          </button>
         </div>
       </div>
 
@@ -162,7 +168,7 @@ export default function Home() {
                 lastDate={format(new Date(ultimaNota.dataCriacao), "dd/MM/yyyy")}
                 diasSemana={m.diaSemana}
                 onClick={() =>
-                  (window.location.href = `/materia/${m.id}/notas?alunoId=${m.alunoId}`)
+                  (redirect(`/materia/${m.id}/notas?alunoId=${m.alunoId}`))
                 }
               />
             );

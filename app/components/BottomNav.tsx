@@ -19,7 +19,7 @@ export default function BottomNav() {
         <FileText />
         <span>Notas</span>
       </a>
-      <a href="#">
+      <a href="/usuario">
         <User />
         <span>Perfil</span>
       </a>
