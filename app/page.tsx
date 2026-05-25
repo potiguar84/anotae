@@ -24,7 +24,7 @@ function Card({ color, icon, title, desc, diasSemana, lastDate, onClick }: {
 
   return (
     <div
-      id="card"
+      className="card"
       style={{ cursor: onClick ? "pointer" : undefined }}
       onClick={onClick}
       title={title.subject}
@@ -44,8 +44,8 @@ function Card({ color, icon, title, desc, diasSemana, lastDate, onClick }: {
         <div className="materia-title" style={{ backgroundColor: color + "50", color: color }}>
           <span>{title.subject}</span>
         </div>
-        <div className="card-title">{title.name}</div>
-        <div className="card-desc">{formatedDesc}...</div>
+        <div className="card-title">{title.name || "Sem notas"}</div>
+        <div className="card-desc">{formatedDesc ? formatedDesc + "..." : ""}</div>
         <div className="card-footer">
           <div className="card-date"><span>&nbsp;{lastDate}</span></div>
           <div className="card-dias-semana">
@@ -142,7 +142,7 @@ export default function Home() {
       <div id="welcome-container">
         <div id="welcome">
           <div>
-            Olá, {aluno?.nome}! <span>Seja bem-vindo!</span>
+            Olá, {aluno?.nome.split(" ")[0] || "Aluno"}! <span>Seja bem-vindo!</span>
           </div>
         </div>
       </div>

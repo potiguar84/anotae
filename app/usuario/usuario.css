@@ -1,0 +1,35 @@
+header {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 2em;
+}
+
+header > div {
+    width: 80%;
+}
+
+main {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+main > #wrapper {
+    width: 80%;
+}
+
+p {
+    padding: 1em;
+    border: 1px solid #ccc;
+    border-radius: .5em;
+}
+
+button {
+    all: unset;
+    background-color: #5c4ae8;
+    padding: .5em 1em;
+    border-radius: 1em;
+    color: white;
+    font-weight: bold;
+}

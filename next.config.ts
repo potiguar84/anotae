@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  devIndicators: false,
   turbopack: {},
   transpilePackages: ['@mdxeditor/editor'],
-    reactStrictMode: true,
+  reactStrictMode: true,
   webpack: (config) => {
       // this will override the experiments
       config.experiments = { ...config.experiments, topLevelAwait: true }

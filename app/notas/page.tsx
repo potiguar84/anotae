@@ -41,10 +41,10 @@ export default function NotasPage() {
     <ProtectedRoute>
       <section className="notas-section">
         <header className="notas-header">
-          <button className="notas-voltar" onClick={() => window.history.back()}>
+          <a className="notas-voltar" onClick={() => window.history.back()}>
             <ArrowLeft size={20} />
-          </button>
-          <h2 className="notas-header-title">Olá, {aluno?.nome}!</h2>
+          </a>
+          <h2 className="notas-header-title">Olá, {aluno?.nome?.split(" ")[0] || "Aluno"}!</h2>
         </header>
         <p className="notas-sub">Aqui estão suas anotações</p>
 

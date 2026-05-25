@@ -104,14 +104,14 @@ export default function NovaAnotacaoPage() {
     redirect(`/materia/${materiaId}/notas/`);
   };
 
-  // setInterval(() => {setTexto(Date.now().toString())}, 5000)
-
   return (
     <ProtectedRoute>
       <header className="notas-header">
-        <button className="notas-voltar" onClick={() => {redirect(`/materia/${materiaSelecionada}/notas`)}}>
-          <ArrowLeft size={20} />
-        </button>
+        <div>
+          <a className="notas-voltar" href={`/materia/${materiaSelecionada}/notas`}>
+            <ArrowLeft size={20} />
+          </a>
+        </div>
         {/* <h2 className="notas-header-title">Olá, {aluno?.nome}!</h2> */}
       </header>
       <section className="nota-editor-section">

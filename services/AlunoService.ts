@@ -13,7 +13,7 @@ export interface Aluno {
 }
 
 const JWT_SECRET = process.env.JWT_SECRET || "dev_secret";
-const JWT_EXPIRE_SECONDS = 60 * 60 * 24;
+const JWT_EXPIRE_SECONDS = 60 * 60 * 3;
 
 class AlunoService {
   /**

@@ -72,10 +72,10 @@ export default function MateriaNotasPage({ }: MateriaNotasProps) {
     <ProtectedRoute>
     <section className="notas-section">
       <header className="notas-header">
-        <button className="notas-voltar" onClick={() => {redirect(`/materia/${materiaId}/notas/`)}}>
+        <a className="notas-voltar" href={`/materia/${materiaId}/notas/`}>
           <ArrowLeft size={20} />
-        </button>
-        <h2 className="notas-header-title">Olá, {aluno?.nome}!</h2>
+        </a>
+        <h2 className="notas-header-title">Olá, {aluno?.nome.split(" ")[0] || "Aluno"}!</h2>
       </header>
       <p className="notas-sub">Aqui estão suas anotações</p>
 
@@ -96,18 +96,20 @@ export default function MateriaNotasPage({ }: MateriaNotasProps) {
         <div id="cards-wrap">
 
         
-        {filteredNotas.map(n => (
+        {filteredNotas.map(n => {
+          const formatTexto = n.texto?.substring(0, 200) + "..." || '';
+          return (
           <div key={n.id} className="notas-card" onClick={() => {redirect(`/anotacao/editor?notaId=${n.id}`)}}>
             <div className="notas-card-lateral" style={{backgroundColor: materia.cor}}></div>
             <div className="notas-card-body">
               <div className="notas-card-title">{n.titulo}</div>
-              <div className="notas-card-texto">{n.texto}</div>
+              <div className="notas-card-texto">{formatTexto}</div>
               <div className="notas-card-footer">
                 <div className="notas-card-date">Última nota: {format(new Date(n.dataCriacao), "dd/MM/yyyy")}</div>
               </div>
             </div>
           </div>
-        ))}
+        )})}
         </div>
       </div>
     </section>
