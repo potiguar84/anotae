@@ -61,6 +61,20 @@ class NotaService {
 
     return notaAtualizada ?? null;
   }
+
+  async listarNotasPorAlunoOrdenadasPorDataDesc(alunoId: number) {
+    return db("nota")
+      .join("materia", "nota.materiaId", "materia.id")
+      .where("materia.alunoId", alunoId)
+      .select(
+        "nota.id",
+        "nota.titulo",
+        "nota.texto",
+        "nota.dataCriacao",
+        "nota.materiaId"
+      )
+      .orderBy("nota.dataCriacao", "desc");
+  }
 }
 
 export default new NotaService();

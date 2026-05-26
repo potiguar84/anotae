@@ -1,0 +1,144 @@
+/* Estilo para tela de listagem de notas por matéria */
+
+.notas-section {
+  background: #fff;
+  min-height: 100vh;
+  padding: 0 0 3rem 0;
+  max-width: 430px;
+}
+.notas-header {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 2.2rem 0 1.1rem 0.5rem;
+}
+.notas-header h2, .notas-header .notas-header-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #313136;
+  margin: 0;
+}
+.notas-header .notas-voltar {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #313136;
+  display: flex;
+  align-items: center;
+}
+.notas-sub {
+  color: #aaa;
+  font-size: 1.02rem;
+  margin: 0 0 2rem 0.5rem;
+  font-weight: 400;
+}
+
+.notas-search {
+  margin: 0 0 2rem 0;
+  display: flex;
+  justify-content: center;
+}
+.notas-search-input {
+  width: 93%;
+  padding: 0.9rem 1.2rem;
+  border-radius: 0.8rem;
+  background-color: #fafaff;
+  border: 1.5px solid #eeeeee;
+  font-size: 1.1rem;
+  color: #383850;
+  outline: none;
+}
+.notas-search-input::placeholder {
+  color: #b5b5c0;
+  opacity: 1;
+  font-weight: 400;
+}
+
+.notas-materia-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-left: 0.7rem;
+  margin-bottom: 0.2rem;
+  color: #313136;
+}
+.notas-materia-count {
+  margin-left: 0.7rem;
+  color: #b1b1ba;
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 1.2rem;
+}
+
+#notas-cards-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#cards-wrap {
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  
+  gap: 1em;
+}
+
+.notas-card {
+  width: 100%;
+  display: flex;
+  background-color: #f0f0f0;
+  border-radius: 1rem;
+  min-height: 108px;
+  overflow: hidden;
+}
+
+.notas-card-lateral {
+  width: 40%;
+  max-width: 50px;
+  border-radius: 1.2rem 0 0 1.2rem;
+  background-color: #675AF6;
+  flex-shrink: 0;
+  margin-right: 1rem;
+}
+
+.notas-card-body {
+  padding: 1.1rem 1.1rem 0.8rem 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.39rem;
+  min-width: 0;
+}
+.notas-card-title {
+  font-size: 1.13rem;
+  font-weight: 600;
+  margin-bottom: 0.13em;
+  word-break: break-word;
+  color: #24242d;
+}
+
+.notas-card-texto {
+  color: #848494;
+  font-size: 1rem;
+  margin-bottom: .17em;
+  word-break: break-word;
+}
+
+.notas-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.notas-card-date {
+  color: #b5b5c0;
+  font-size: 0.93rem;
+}
+.notas-card-menu {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+}

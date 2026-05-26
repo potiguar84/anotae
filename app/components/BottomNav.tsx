@@ -15,7 +15,7 @@ export default function BottomNav() {
       <a href="/anotacao/editor">
         <PlusCircle id="nav-plus-icon" />
       </a>
-      <a href="#">
+      <a href="/notas">
         <FileText />
         <span>Notas</span>
       </a>
