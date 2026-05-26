@@ -46,7 +46,7 @@ function Card({ color, icon, title, desc, diasSemana, lastDate, onClick }: {
         <div className="card-title">{title.name}</div>
         <div className="card-desc">{formatedDesc}...</div>
         <div className="card-footer">
-          <div className="card-date">Última nota:<span>&nbsp;{lastDate}</span></div>
+          <div className="card-date"><span>&nbsp;{lastDate}</span></div>
           <div className="card-dias-semana">
             {diasSemana.map((chip: string) => (
               <span key={chip} style={{ backgroundColor: color }}>
@@ -72,11 +72,9 @@ const diaSemanaMap: Record<string, string> = {
 
 export default function Home() {
   const [materias, setMaterias] = useState<MateriaComNotas[]>([]);
-  const aluno: any = JSON.parse(localStorage.getItem("aluno") as string)
+  const [filter, setFilter] = useState<string>("");
+  const aluno: any = JSON.parse(localStorage.getItem("aluno") as string);
   const alunoId = localStorage.getItem("alunoId");
-
-
-
 
   useEffect(() => {
     async function fetchMaterias() {
@@ -91,62 +89,86 @@ export default function Home() {
     fetchMaterias();
   }, []);
 
+  // Aplica filtro pelo nome da matéria, título da última nota ou texto da última nota (case insensitive)
+  const materiasFiltradas = materias.filter((m) => {
+    const filtroLower = filter.toLowerCase();
+    const nomeLower = m.nome.toLowerCase();
+
+    const ultimaNota =
+      m.notas && m.notas.length > 0
+        ? m.notas.reduce(
+            (max, item) => (item.id > max.id ? item : max),
+            m.notas[0]
+          )
+        : { titulo: "", texto: "" };
+
+    const tituloNotaLower = (ultimaNota.titulo ?? "").toLowerCase();
+    const textoNotaLower = (ultimaNota.texto ?? "").toLowerCase();
+
+    return (
+      nomeLower.includes(filtroLower) ||
+      tituloNotaLower.includes(filtroLower) ||
+      textoNotaLower.includes(filtroLower)
+    );
+  });
+
   return (
     <ProtectedRoute>
-
       {/* Top bar */}
-        <div id="top-bar">
-          <div>
-            <Bell />
-            <User />
-            </div>
+      <div id="top-bar">
+        <div>
+          <Bell />
+          <User />
         </div>
+      </div>
 
       <div id="input-container">
         {/* Search */}
-          <input  
+        <input
           placeholder="Pesquisar notas..."
-          />
-            <Search id="search-icon"/>
+          value={filter}
+          onChange={e => setFilter(e.target.value)}
+        />
+        <Search id="search-icon" />
+      </div>
 
-        </div>
-
-        {/* Greeting */}
-        <div id="welcome-container">
-          <div id="welcome">
-            <div>
-              Olá, {aluno?.nome}! <span>Seja bem-vindo!</span>
-            </div>
+      {/* Greeting */}
+      <div id="welcome-container">
+        <div id="welcome">
+          <div>
+            Olá, {aluno?.nome}! <span>Seja bem-vindo!</span>
           </div>
         </div>
+      </div>
 
-        {/* Notes/Resumo Cards */}
-        <div id="cards-container">
-          <div id="cards-wrap">
-            {materias.map((m) => {
-              const ultimaNota =
-                m.notas && m.notas.length > 0
-                  ? m.notas.reduce((max, item) => (item.id > max.id ? item : max), m.notas[0])
-                  : { titulo: "", texto: "", dataCriacao: new Date() };
+      {/* Notes/Resumo Cards */}
+      <div id="cards-container">
+        <div id="cards-wrap">
+          {materiasFiltradas.map((m) => {
+            const ultimaNota =
+              m.notas && m.notas.length > 0
+                ? m.notas.reduce((max, item) =>
+                    item.id > max.id ? item : max,
+                  m.notas[0])
+                : { titulo: "", texto: "", dataCriacao: new Date() };
 
-              return (
-                <Card
-                  key={m.id}
-                  color={m.cor ?? "#CCCCCC"}
-                  icon={<BookOpen color="#fff" />}
-                  title={{ subject: m.nome, name: ultimaNota.titulo ?? "Professor" }}
-                  desc={ultimaNota.texto}
-                  lastDate={format(new Date(ultimaNota.dataCriacao), "dd/MM/yyyy")}
-                  diasSemana={m.diaSemana}
-                  onClick={() =>
-                    window.location.href = `/materia/${m.id}/notas?alunoId=${m.alunoId}`
-                  }
-                />
-              );
-            })}
-          </div>
+            return (
+              <Card
+                key={m.id}
+                color={m.cor ?? "#CCCCCC"}
+                icon={<BookOpen color="#fff" />}
+                title={{ subject: m.nome, name: ultimaNota.titulo ?? "Professor" }}
+                desc={ultimaNota.texto}
+                lastDate={format(new Date(ultimaNota.dataCriacao), "dd/MM/yyyy")}
+                diasSemana={m.diaSemana}
+                onClick={() =>
+                  (window.location.href = `/materia/${m.id}/notas?alunoId=${m.alunoId}`)
+                }
+              />
+            );
+          })}
         </div>
-      
+      </div>
     </ProtectedRoute>
   );
 }
