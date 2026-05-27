@@ -1,4 +1,6 @@
 import db from "./db";
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 
 export interface Aluno {
   id?: number;
@@ -8,18 +10,78 @@ export interface Aluno {
   dataCadastro?: Date;
 }
 
+const JWT_SECRET = process.env.JWT_SECRET || "dev_secret";
+const JWT_EXPIRE_SECONDS = 60 * 60 * 24;
+
 class AlunoService {
   /**
    * Cria um novo aluno na base de dados.
-   * @param aluno Dados do aluno novo.
-   * @returns O id do aluno criado.
    */
   async criarAluno({ nome, email, senhaHash }: Omit<Aluno, "id" | "dataCadastro">): Promise<number> {
     const [id] = await db("aluno").insert({ nome, email, senhaHash }).returning("id");
-    return typeof id === "object" && id.id ? id.id : id; // Compatibilidade PG e SQLite
+    return typeof id === "object" && id.id ? id.id : id;
   }
 
-  // Você pode adicionar métodos como buscarPorEmail, listarTodos etc, conforme necessidade
+  /**
+   * Faz login, valida senha e grava token no banco.
+   */
+  async login(email: string, senha: string): Promise<{ token: string; expiresAt: Date; alunoId: number }> {
+    const aluno = await db("aluno").where({ email }).first();
+    if (!aluno) throw new Error("Aluno ou senha inválidos");
+
+    const senhaValida = await bcrypt.compare(senha, aluno.senhaHash);
+    if (!senhaValida) throw new Error("Aluno ou senha inválidos");
+
+    const expiresAt = new Date(Date.now() + JWT_EXPIRE_SECONDS * 1000);
+    const payload = {
+      sub: aluno.id,
+      email: aluno.email,
+      type: "access",
+    };
+    const token = jwt.sign(payload, JWT_SECRET, { expiresIn: JWT_EXPIRE_SECONDS });
+
+    await db("aluno_token").insert({
+      alunoId: aluno.id,
+      token,
+      dataCriacao: new Date(),
+      dataExpiracao: expiresAt,
+      revogado: false,
+    });
+
+    return {
+      token,
+      expiresAt,
+      alunoId: Number(aluno.id),
+    };
+  }
+
+  /**
+   * Valida um token JWT e verifica validade/estado na base.
+   */
+  async validarToken(token: string): Promise<{ alunoId: number }> {
+    let payload: jwt.JwtPayload | string | undefined;
+    try {
+      payload = jwt.verify(token, JWT_SECRET);
+    } catch {
+      throw new Error("Token inválido");
+    }
+
+    const reg = await db("aluno_token")
+      .where({ token })
+      .andWhere("revogado", false)
+      .andWhere("dataExpiracao", ">", new Date())
+      .first();
+
+    if (!reg) throw new Error("Token não autorizado ou expirado");
+    return { alunoId: reg.alunoId };
+  }
+
+  /**
+   * Revoga um token (logout).
+   */
+  async revogarToken(token: string): Promise<void> {
+    await db("aluno_token").where({ token }).update({ revogado: true });
+  }
 }
 
 export default new AlunoService();
