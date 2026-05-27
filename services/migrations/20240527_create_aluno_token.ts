@@ -1,4 +1,6 @@
-exports.up = async function(knex) {
+import { Knex } from "knex";
+
+export async function up(knex: Knex): Promise<void> {
   await knex.schema.createTable("aluno_token", (t) => {
     t.increments("id").primary();
     t.integer("alunoId").references("id").inTable("aluno").notNullable().onDelete("CASCADE");
@@ -8,8 +10,8 @@ exports.up = async function(knex) {
     t.boolean("revogado").defaultTo(false).notNullable();
     t.index(["alunoId", "token"]);
   });
-};
+}
 
-exports.down = async function(knex) {
+export async function down(knex: Knex): Promise<void> {
   await knex.schema.dropTableIfExists("aluno_token");
-};
+}
