@@ -2,8 +2,18 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   turbopack: {},
+  transpilePackages: ['@mdxeditor/editor'],
+    reactStrictMode: true,
+  webpack: (config) => {
+      // this will override the experiments
+      config.experiments = { ...config.experiments, topLevelAwait: true }
+      // this will just update topLevelAwait property of config.experiments
+      // config.experiments.topLevelAwait = true
+      return config
+    },
+
   // Removido o bloco de configuração webpack; preferencialmente use a configuração Turbopack.
-  allowedDevOrigins: ['192.168.1.3'],
+  allowedDevOrigins: ['192.168.1.3', "192.168.0.101"],
   logging: {
     fetches: {
       fullUrl: true,      // Logs the full URL of your fetch requests

@@ -27,9 +27,9 @@ class AlunoService {
   /**
    * Faz login, valida senha e grava token no banco.
    */
-  async login(email: string, senha: string): Promise<{ token: string; expiresAt: Date; alunoId: number }> {
+  async login(email: string, senha: string): Promise<{ token: string; expiresAt: Date; alunoId: number, aluno: any }> {
     const aluno = await db("aluno").where({ email }).first();
-    if (!aluno) throw new Error("Aluno ou senha inválidos");  
+    if (!aluno) throw new Error("Aluno não encontrado");  
 
     const senhaValida = await bcrypt.compare(senha, aluno.senhaHash);
     if (!senhaValida) throw new Error("Aluno ou senha inválidos");
@@ -54,6 +54,7 @@ class AlunoService {
       token,
       expiresAt,
       alunoId: Number(aluno.id),
+      aluno: aluno
     };
   }
 

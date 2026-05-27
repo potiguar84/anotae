@@ -12,7 +12,7 @@ export default function BottomNav() {
         <BookOpen />
         <span>Matérias</span>
       </a>
-      <a href="#">
+      <a href="/anotacao/editor">
         <PlusCircle id="nav-plus-icon" />
       </a>
       <a href="#">

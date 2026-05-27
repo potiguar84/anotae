@@ -1,6 +1,7 @@
 input {
     height: 40px;
     margin-bottom: 20px;
+    padding-left: 2em;
 
     /* border: none; */
     /* border-color: #fdfdfd; */
@@ -23,4 +24,22 @@ label {
 
 #criar-conta {
     margin-top: 20px;
+}
+
+#pass-container {
+    display: flex;
+    flex-direction: row-reverse;
+
+    margin-bottom: 20px;
+    border: 1px solid #000;
+}
+
+#pass-container > input {
+    margin-bottom: 0;
+    border: none;
+    padding-left: 0;
+}
+
+#pass-container > span {
+    width: 2em;
 }

@@ -18,9 +18,11 @@
     "seed:run": "npm run knex:run -- seed:run --debug"
   },
   "dependencies": {
+    "@mdxeditor/editor": "^4.0.2",
     "@types/bcryptjs": "^2.4.6",
     "@types/formidable": "^3.5.1",
     "@types/jsonwebtoken": "^9.0.10",
+    "@vavt/cm-extension": "^1.11.2",
     "bcryptjs": "^3.0.3",
     "better-sqlite3": "^12.10.0",
     "date-fns": "^4.4.0",
@@ -28,6 +30,8 @@
     "jsonwebtoken": "^9.0.3",
     "knex": "^3.2.10",
     "lucide-react": "^1.17.0",
+    "markdown-it": "^14.2.0",
+    "md-editor-rt": "^6.5.1",
     "mysql": "^2.18.1",
     "mysql2": "^3.22.4",
     "next": "16.2.6",
@@ -35,12 +39,14 @@
     "pg": "^8.21.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
+    "react-markdown-editor-lite": "^1.4.2",
     "sqlite3": "^6.0.1",
     "tedious": "^19.2.1",
     "ts-node": "^10.9.2"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@types/markdown-it": "^14.1.2",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

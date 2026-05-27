@@ -5,7 +5,6 @@
   min-height: 100vh;
   padding: 0 0 3rem 0;
   max-width: 430px;
-  margin: 0 auto;
 }
 .notas-header {
   display: flex;
@@ -88,6 +87,7 @@
 }
 
 .notas-card {
+  width: 100%;
   display: flex;
   background-color: #f0f0f0;
   border-radius: 1rem;

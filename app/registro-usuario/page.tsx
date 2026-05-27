@@ -123,15 +123,7 @@ export default function RegistroUsuarioPage() {
                 className="w-full h-11 rounded-md border border-zinc-300 pl-10 pr-10 text-sm outline-none focus:border-[#675AF6] focus:ring-1 focus:ring-[#675AF6] placeholder:text-zinc-400"
                 placeholder="Digite sua senha"
               />
-              <button
-                type="button"
-                tabIndex={-1}
-                className="absolute inset-y-0 right-0 flex items-center pr-3 text-zinc-400 hover:text-[#675AF6]"
-                onClick={() => setShowSenha((v) => !v)}
-                // aria-label={showSenha ? "Ocultar senha" : "Mostrar senha"}
-              >
-                {/* {showSenha ? "Ocultar" : "Mostrar"} */}
-              </button>
+              
             </div>
           </div>
 
@@ -150,15 +142,6 @@ export default function RegistroUsuarioPage() {
                 className="w-full h-11 rounded-md border border-zinc-300 pl-10 pr-10 text-sm outline-none focus:border-[#675AF6] focus:ring-1 focus:ring-[#675AF6] placeholder:text-zinc-400"
                 placeholder="Confirme sua senha"
               />
-              <button
-                type="button"
-                tabIndex={-1}
-                className="absolute inset-y-0 right-0 flex items-center pr-3 text-zinc-400 hover:text-[#675AF6]"
-                onClick={() => setShowConfirmacaoSenha((v) => !v)}
-                // aria-label={showConfirmacaoSenha ? "Ocultar senha" : "Mostrar senha"}
-              >
-                {/* {showConfirmacaoSenha ? "Ocultar" : "Mostrar"} */}
-              </button>
             </div>
           </div>
 
@@ -172,6 +155,7 @@ export default function RegistroUsuarioPage() {
               value={curso}
               onChange={(e) => setCurso(e.target.value)}
               className="w-full h-11 rounded-md border border-zinc-300 pl-10 pr-3 text-sm outline-none focus:border-[#675AF6] focus:ring-1 focus:ring-[#675AF6] text-zinc-700"
+              style={{height: "3em", marginBottom: "2em"}}
             >
               <option value="">Selecione seu curso</option>
               <option value="Engenharia">Engenharia</option>
@@ -194,6 +178,7 @@ export default function RegistroUsuarioPage() {
             type="submit"
             disabled={loading}
             className="h-11 rounded-md bg-[#675AF6] hover:bg-[#5647E0] font-medium text-white text-base transition"
+            style={{marginBottom: "1em"}}
           >
             {loading ? "Criando..." : "Criar conta"}
           </button>
@@ -216,12 +201,6 @@ export default function RegistroUsuarioPage() {
             </div>
           </div>
         </form>
-      </div>
-      {/* Onda decorativa rodapé */}
-      <div className="w-full overflow-hidden">
-        <svg viewBox="0 0 500 90" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-28 block select-none">
-          <path d="M0,80 Q100,10 250,40 T500,50 L500,100 L0,100Z" fill="#BDB8F7" />
-        </svg>
       </div>
     </div>
   );

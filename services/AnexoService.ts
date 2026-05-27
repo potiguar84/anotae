@@ -25,17 +25,11 @@ export class AnexoService {
       return buffer;
     }
     return await sharp(buffer)
-      .resize({ width: 1920, withoutEnlargement: true })
+      .resize({ width: 10, withoutEnlargement: true })
       .jpeg({ quality: 80 })
       .toBuffer();
   }
-
-  /**
-   * Salva o anexo e retorna a URL de acesso.
-   * O arquivo deve ser um Buffer.
-   */
-  async salvarAnexo(buffer: Buffer, originalName: string, mimeType: string, notaId: number): Promise<string> {
-    // Tratamento da imagem para limite 3MB
+  async salvarAnexo(buffer: Buffer, originalName: string, mimeType: string): Promise<string> {
     const bufferTratado = await this.tratarImagem(buffer);
 
     const extensao = originalName.split(".").pop() || "bin";
@@ -54,7 +48,6 @@ export class AnexoService {
       tamanho: bufferTratado.length,
       caminho: caminhoRelativo,
       dataUpload: new Date(),
-      notaId,
     });
 
     // Retorna URL pública

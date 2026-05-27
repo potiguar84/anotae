@@ -1,0 +1,53 @@
+{
+    "piny.project_settings": {
+        "open-pages": [
+            "pinyfakepage.html"
+        ],
+        "component-settings": {
+            "app/page.tsx:::Temp": {
+                "route": "/"
+            }
+        },
+        "app-routes": {
+            "routes": [
+                "/",
+                "/login",
+                "/registro-usuario"
+            ],
+            "current_route": "/"
+        },
+        "urls": {
+            "pinyfakepage.html": {
+                "open-page-views": [
+                    {
+                        "w": 827,
+                        "h": 0
+                    }
+                ]
+            }
+        },
+        "recent-classes": [
+            "4",
+            "p",
+            "d",
+            "a",
+            "r",
+            "c",
+            "m",
+            "n",
+            "w",
+            "b",
+            "-",
+            "y",
+            "i",
+            "t",
+            "s",
+            "u",
+            "j",
+            "x",
+            "e",
+            "l",
+            "f"
+        ]
+    }
+}

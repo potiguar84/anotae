@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { ArrowLeft, MoreVertical, Database, Brain, Code, GitBranch, Calculator } from "lucide-react";
 import "./page.css";
 import { DiaSemana, MateriaComNotas } from "@/services/MateriaService";
+import { ProtectedRoute } from "../components/ProtectedRoute";
 
 const colors = [
   { id: "purple", color: "#675AF6" },
@@ -50,11 +51,17 @@ export default function MateriaPage() {
   const [showNovaMateria, setShowNovaMateria] = useState(false);
   const [novaMateria, setNovaMateria] = useState<MateriaComNotas>(materiaInitialValue);
 
+  const alunoId = Number(localStorage.getItem("alunoId") || "0");
+
+  if (alunoId === 0 ) {
+    localStorage.clear();
+  }
+
   useEffect(() => {
     // Buscar lista de materias no backend
     async function fetchMaterias() {
       try {
-        const res = await fetch("/api/materia?alunoId=1");
+        const res = await fetch("/api/materia?alunoId="+alunoId);
         const data = await res.json();
         setMaterias(data.materias || []);
       } catch (err) {
@@ -98,7 +105,7 @@ export default function MateriaPage() {
           horarioInicio: novaMateria.horarioInicio,
           horarioFim: novaMateria.horarioFim,
           cor: novaMateria.cor,
-          alunoId: 1,
+          alunoId,
         }),
       });
       if (res.ok) {
@@ -117,7 +124,7 @@ export default function MateriaPage() {
             notas: [],
             horarioInicio: novaMateria.horarioInicio,
             horarioFim: novaMateria.horarioFim,
-            alunoId: 1,
+            alunoId,
 
           }]);
         }
@@ -232,59 +239,61 @@ export default function MateriaPage() {
   }
 
   return (
-    <section className="materia-section">
-      <header className="materia-header">
-        <a
-          className="materia-back-btn"
-          href="/"
-        >
-          <ArrowLeft />
-        </a>
-        <div id="materia-nova-container">
-          <h1>Minhas matérias</h1>
-
-          <button
-            className="materia-nova-btn"
-            onClick={() => setShowNovaMateria(true)}
+    <ProtectedRoute>
+      <section className="materia-section">
+        <header className="materia-header">
+          <a
+            className="materia-back-btn"
+            href="/"
           >
-            + Nova matéria
-          </button>
-        </div>
-      </header>
+            <ArrowLeft />
+          </a>
+          <div id="materia-nova-container">
+            <h1>Minhas matérias</h1>
 
-      <div className="materias-list">
-        {materias.sort((a, b) => b.id - a.id).map((m) => {
-          return (
-            <div
-              key={m.id}
-              className="materia-item"
-              style={{ cursor: "pointer" }}
-              onClick={() =>
-                window.location.href = `/materia/${m.id}/notas?alunoId=${m.alunoId}`
-              }
-              title={`Ver notas de ${m.nome}`}
+            <button
+              className="materia-nova-btn"
+              onClick={() => setShowNovaMateria(true)}
             >
-              <div className="materia-info">
-                <div
-                  className="materia-color"
-                  style={{ backgroundColor: m.cor ?? "#ccc" }}
-                >
-                  M
-                </div>
-                <div className="materia-text">
-                  <div className="materia-nome">{m.nome}</div>
-                  <div className="materia-notas-count">
-                    {m.notas.length ?? 0} anotações
+              + Nova matéria
+            </button>
+          </div>
+        </header>
+
+        <div className="materias-list">
+          {materias.sort((a, b) => b.id - a.id).map((m) => {
+            return (
+              <div
+                key={m.id}
+                className="materia-item"
+                style={{ cursor: "pointer" }}
+                onClick={() =>
+                  window.location.href = `/materia/${m.id}/notas?alunoId=${m.alunoId}`
+                }
+                title={`Ver notas de ${m.nome}`}
+              >
+                <div className="materia-info">
+                  <div
+                    className="materia-color"
+                    style={{ backgroundColor: m.cor ?? "#ccc" }}
+                  >
+                    M
+                  </div>
+                  <div className="materia-text">
+                    <div className="materia-nome">{m.nome}</div>
+                    <div className="materia-notas-count">
+                      {m.notas.length ?? 0} anotações
+                    </div>
                   </div>
                 </div>
+                <button className="materia-menu-btn" tabIndex={-1} onClick={e => e.stopPropagation()}>
+                  <MoreVertical />
+                </button>
               </div>
-              <button className="materia-menu-btn" tabIndex={-1} onClick={e => e.stopPropagation()}>
-                <MoreVertical />
-              </button>
-            </div>
-          );
-        })}
-      </div>
-    </section>
+            );
+          })}
+        </div>
+      </section>
+    </ProtectedRoute>
   );
 }

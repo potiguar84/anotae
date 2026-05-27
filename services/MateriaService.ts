@@ -73,6 +73,27 @@ class MateriaService {
 
     // retorno padronizado: ultimaNotaData pode vir como string/null. Converter para Date/null.
   }
+ 
+  async buscarMateriaPorId(id: number): Promise<MateriaComNotas> {
+    const materias: Array<MateriaComNotas> = 
+      await db("materia as m")
+        .leftJoin("nota as n", "n.materiaId", "m.id")
+        .where("m.id", id)
+        .groupBy("m.id")
+        .select(
+          "m.*",
+          db.raw(`
+            COALESCE(
+              json_agg(n.*) FILTER (WHERE n.id IS NOT NULL),
+              '[]'
+            ) as notas
+          `)
+        );
+
+        return materias[0]
+
+    // retorno padronizado: ultimaNotaData pode vir como string/null. Converter para Date/null.
+  }
 }
 
 export default new MateriaService();

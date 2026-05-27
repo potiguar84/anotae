@@ -3,9 +3,10 @@
 import React, { useState, useEffect } from "react";
 import { format } from "date-fns";
 import { ArrowLeft, MoreVertical } from "lucide-react";
-import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { redirect, useParams, useRouter, useSearchParams } from "next/navigation";
 import "./notas.css";
 import { Materia } from "@/services/MateriaService";
+import { ProtectedRoute } from "@/app/components/ProtectedRoute";
 
 interface Nota {
   id: number;
@@ -33,9 +34,8 @@ const materiaInitialValue = {
 }
 
 export default function MateriaNotasPage({ }: MateriaNotasProps) {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const alunoId = searchParams.get("alunoId");
+  const alunoId = localStorage.getItem("alunoId")
+  const aluno: any = JSON.parse(localStorage.getItem("aluno") as string)
   const materiaId = useParams<{materiaId: string}>().materiaId
 
   const [notas, setNotas] = useState<Nota[]>([]);
@@ -46,7 +46,7 @@ export default function MateriaNotasPage({ }: MateriaNotasProps) {
   useEffect(() => {
     async function fetchNotas() {
       try {
-        const res = await fetch(`/api/anotacao?materiaId=${materiaId}&alunoId=${alunoId}`);
+        const res = await fetch(`/api/anotacao?materiaId=${materiaId}`);
         const data = await res.json();
         console.log(data)
         // ordenar pela data da mais recente para a mais antiga
@@ -69,12 +69,13 @@ export default function MateriaNotasPage({ }: MateriaNotasProps) {
   );
 
   return (
+    <ProtectedRoute>
     <section className="notas-section">
       <header className="notas-header">
-        <button className="notas-voltar" onClick={() => router.back()}>
+        <button className="notas-voltar" onClick={() => {redirect(`/materia/${materiaId}/notas/`)}}>
           <ArrowLeft size={20} />
         </button>
-        <h2 className="notas-header-title">Olá, Diego!</h2>
+        <h2 className="notas-header-title">Olá, {aluno?.nome}!</h2>
       </header>
       <p className="notas-sub">Aqui estão suas anotações</p>
 
@@ -96,7 +97,7 @@ export default function MateriaNotasPage({ }: MateriaNotasProps) {
 
         
         {filteredNotas.map(n => (
-          <div key={n.id} className="notas-card">
+          <div key={n.id} className="notas-card" onClick={() => {redirect(`/anotacao/editor?notaId=${n.id}`)}}>
             <div className="notas-card-lateral" style={{backgroundColor: materia.cor}}></div>
             <div className="notas-card-body">
               <div className="notas-card-title">{n.titulo}</div>
@@ -110,5 +111,6 @@ export default function MateriaNotasPage({ }: MateriaNotasProps) {
         </div>
       </div>
     </section>
+    </ProtectedRoute>
   );
 }

@@ -17,11 +17,15 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
 
   useEffect(() => {
     // Executa só no browser
-    const token = typeof window !== "undefined"
-      ? localStorage.getItem("auth_token")
+    const propriedadesObrigatorias = typeof window !== "undefined"
+      ? (localStorage.getItem("auth_token") || localStorage.getItem("alunoId")) || localStorage.getItem("tempo_expiracao") || localStorage.getItem("aluno")
       : null;
 
-    if (!token) {
+    const tokenExpirado = new Date(localStorage.getItem("tempo_expiracao") as string) < new Date()
+    console.log({tokenExpirado})
+
+    if (!propriedadesObrigatorias || tokenExpirado) {
+      localStorage.clear();
       router.replace("/login");
     } else {
       setChecking(false);

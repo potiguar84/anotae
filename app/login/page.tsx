@@ -4,6 +4,7 @@ import "./page.css";
 import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -34,16 +35,19 @@ export default function LoginPage() {
       });
 
       const data = await res.json();
+      console.log({data})
       if (!res.ok) throw new Error(data?.error || "Erro desconhecido");
 
       if (!data?.token) {
         throw new Error("Token de sessão não retornado pelo servidor.");
       }
 
-      // 1. Salva token no localStorage
+      
       localStorage.setItem("auth_token", data.token);
+      localStorage.setItem("alunoId", data.alunoId);
+      localStorage.setItem("tempo_expiracao", data.expiresAt);
+      localStorage.setItem("aluno", JSON.stringify(data.aluno))
 
-      // 2. Redireciona para home
       router.push("/");
     } catch (err: any) {
       setErrorMsg(err?.message || "Erro ao tentar login.");
@@ -53,16 +57,15 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen bg-white flex flex-col justify-between bg-black">
       {/* Conteúdo principal centralizado */}
-      <div className="flex flex-col items-center my-8">
+      <div className="flex flex-col items-center my-8" style={{marginTop: "2em"}}>
         {/* Logo */}
         <div className="flex flex-col items-center mb-3">
           <Image
-            src="/logo-anotae.png"
+            src="/logo.svg"
             alt="Logo Anotaê"
-            width={150}
-            height={150}
+            height={60}
+            width={50}
             className="mb-1 select-none pointer-events-none"
-            priority
           />
           <h1 className="text-4xl font-bold select-none">
             Anota<span className="text-[#675AF6]">ê</span>
@@ -92,7 +95,7 @@ export default function LoginPage() {
           {/* Campo de senha */}
           <div>
             <label htmlFor="password" className="block text-zinc-800 text-sm mb-1">Senha</label>
-            <div className="relative">
+            <div id="pass-container">
               <input
                 id="password"
                 type={showPassword ? "text" : "password"}
@@ -102,34 +105,21 @@ export default function LoginPage() {
                 className="w-full h-11 rounded-md border border-zinc-300 pl-10 pr-10 text-sm outline-none focus:border-[#675AF6] focus:ring-1 focus:ring-[#675AF6] placeholder:text-zinc-400"
                 placeholder="Digite sua senha"
               />
-              <button
-                type="button"
+              <span
                 tabIndex={-1}
-                className="absolute inset-y-0 right-0 flex items-center pr-3 text-zinc-400 hover:text-[#675AF6]"
+                className="inset-y-0 right-0 flex items-center pr-3 text-zinc-400 hover:text-[#675AF6]"
                 onClick={() => setShowPassword((v) => !v)}
                 aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
               >
                 {/* Olho/olho cortado SVG */}
-                {/* {showPassword ? (
-                  // Eye Open
-                  <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                    <ellipse cx="12" cy="12" rx="8" ry="5" />
-                    <circle cx="12" cy="12" r="2" />
-                  </svg>
-                ) : (
-                  // Eye Closed
-                  <svg className='' width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                    <ellipse cx="12" cy="12" rx="8" ry="5" />
-                    <path d="M4 4l16 16" />
-                  </svg>
-                )} */}
-              </button>
+                {showPassword ? <EyeOff size={20}/> : <Eye size={20}/>}
+              </span>
             </div>
           </div>
 
           {/* Exibe mensagem de erro se houver */}
           {errorMsg && (
-            <div className="text-red-500 text-sm text-center">
+            <div style={{marginBottom: "2em"}} className="text-red-500 text-sm text-center mb-2">
               {errorMsg}
             </div>
           )}
@@ -170,12 +160,6 @@ export default function LoginPage() {
         </div>
       </div>
 
-      {/* Onda decorativa rodapé */}
-      <div className="w-full overflow-hidden">
-        <svg viewBox="0 0 500 90" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-28 block select-none">
-          <path d="M0,80 Q100,10 250,40 T500,50 L500,100 L0,100Z" fill="#BDB8F7" />
-        </svg>
-      </div>
     </div>
   );
 }

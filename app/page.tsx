@@ -1,13 +1,13 @@
 
 "use client";
-import "./globals.css"
+import "./globals.css";
 import "./style.css";
 
-import React, { useEffect, useState } from "react";
-import { Bell, BookOpen, FileText, PlusCircle, User, Home as H, Search } from "lucide-react";
-import { ProtectedRoute } from "./components/ProtectedRoute";
-import { format } from "date-fns";
 import { MateriaComNotas } from "@/services/MateriaService";
+import { format } from "date-fns";
+import { Bell, BookOpen, Search, User } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ProtectedRoute } from "./components/ProtectedRoute";
 
 function Card({ color, icon, title, desc, diasSemana, lastDate, onClick }: {
   color: string,
@@ -72,7 +72,11 @@ const diaSemanaMap: Record<string, string> = {
 
 export default function Home() {
   const [materias, setMaterias] = useState<MateriaComNotas[]>([]);
-  const alunoId = 1; // ajuste para buscar o alunoId real quando disponível
+  const aluno: any = JSON.parse(localStorage.getItem("aluno") as string)
+  const alunoId = localStorage.getItem("alunoId");
+
+
+
 
   useEffect(() => {
     async function fetchMaterias() {
@@ -111,7 +115,7 @@ export default function Home() {
         <div id="welcome-container">
           <div id="welcome">
             <div>
-              Olá, Diego! <span>Seja bem-vindo!</span>
+              Olá, {aluno?.nome}! <span>Seja bem-vindo!</span>
             </div>
           </div>
         </div>

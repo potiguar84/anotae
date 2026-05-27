@@ -63,13 +63,6 @@ export async function up(knex: Knex): Promise<void> {
     t.integer("tamanho").notNullable();
     t.string("caminho").notNullable();
     t.timestamp("dataUpload").defaultTo(knex.fn.now());
-
-    t
-      .integer("notaId")
-      .unsigned()
-      .references("id")
-      .inTable("nota")
-      .onDelete("CASCADE");
   });
 
   // Tabela de tokens de aluno (login/sessão)
@@ -82,6 +75,8 @@ export async function up(knex: Knex): Promise<void> {
       .inTable("aluno")
       .onDelete("CASCADE");
     t.text("token").notNullable();
+    t.boolean("revogado").defaultTo(false);
+    t.timestamp("dataExpiracao");
     t.timestamp("dataCriacao").defaultTo(knex.fn.now());
   });
 }

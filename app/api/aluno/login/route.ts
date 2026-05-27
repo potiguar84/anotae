@@ -13,9 +13,9 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const { token, expiresAt, alunoId } = await AlunoService.login(email, senha);
+    const { token, expiresAt, alunoId, aluno } = await AlunoService.login(email, senha);
 
-    return NextResponse.json({ token, expiresAt, alunoId });
+    return NextResponse.json({ token, expiresAt, alunoId, aluno });
   } catch (err: any) {
     return NextResponse.json(
       { error: err?.message || "Erro ao fazer login." },
