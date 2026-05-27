@@ -10,6 +10,7 @@ export interface Materia {
   horarioFim: string;
   professor?: string;
   alunoId: number;
+  cor?: string; // hexadecimal, exemplo: "#FF0000"
 }
 
 export interface MateriaComNotas extends Materia {
@@ -31,6 +32,7 @@ class MateriaService {
         horarioFim: data.horarioFim,
         professor: data.professor,
         alunoId: data.alunoId,
+        cor: data.cor,
       })
       .returning("id");
 
@@ -50,7 +52,8 @@ class MateriaService {
         "m.horarioInicio",
         "m.horarioFim",
         "m.professor",
-        "m.alunoId"
+        "m.alunoId",
+        "m.cor"
       )
       .where("m.alunoId", alunoId)
       .groupBy("m.id")
