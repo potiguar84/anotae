@@ -2,30 +2,33 @@ import db from "./db";
 
 interface Note {
   id?: number;
-  content: string;
-  created_at?: Date;
-  updated_at?: Date;
+  titulo: string;
+  texto: string;
+  dataCriacao?: Date;
+  dataAtualizacao?: Date;
 }
 
 class NotesService {
   async getAll(): Promise<Note[]> {
-    return await db('notes').select('*').orderBy('created_at', 'desc');
+    return await db("nota").select("*").orderBy("dataCriacao", "desc");
   }
 
   async getById(id: number): Promise<Note | undefined> {
-    return await db('notes').where({ id }).first();
+    return await db("nota").where({ id }).first();
   }
 
-  async create(note: Pick<Note, 'content'>): Promise<number[]> {
-    return await db('notes').insert(note).returning('id');
+  async create(note: Pick<Note, "titulo" | "texto">): Promise<number[]> {
+    return await db("nota").insert(note).returning("id");
   }
 
-  async update(id: number, content: string): Promise<number> {
-    return await db('notes').where({ id }).update({ content, updated_at: new Date() });
+  async update(id: number, titulo: string, texto: string): Promise<number> {
+    return await db("nota")
+      .where({ id })
+      .update({ titulo, texto, dataAtualizacao: new Date() });
   }
 
   async delete(id: number): Promise<number> {
-    return await db('notes').where({ id }).del();
+    return await db("nota").where({ id }).del();
   }
 }
 
