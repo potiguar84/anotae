@@ -4,7 +4,7 @@ import { BookOpen, FileText, PlusCircle, User, Home as H } from "lucide-react";
 export default function BottomNav() {
   return (
     <nav>
-      <a href="#">
+      <a href="/">
         <H />
         <span>Início</span>
       </a>
