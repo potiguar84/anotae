@@ -1,0 +1,277 @@
+/* Página de matérias - estilos globais */
+
+.materia-section {
+  padding: 1rem;
+}
+
+.materia-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+
+  margin-bottom: 2rem;
+}
+
+.materia-back-btn {
+  align-self: flex-start;
+  margin-bottom: 2em;
+}
+
+#materia-nova-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.materia-nova-btn {
+     color: #fff;
+    cursor: pointer;
+    background-color: #675af6;
+    border: none;
+    border-radius: .5rem;
+    padding: .5rem 1rem;
+    font-weight: bold;
+}
+
+.materias-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.materia-item {
+  display: flex;
+  align-items: center;
+  background-color: #f9f9f9;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+  justify-content: space-between;
+}
+
+.materia-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.materia-color {
+  border-radius: 0.5rem;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.materia-text {}
+
+.materia-nome {
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.materia-notas-count {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.materia-menu-btn {
+  background: none;
+  border: none;
+}
+
+/* FORM NOVA MATERIA */
+
+.nova-materia-section {
+  padding: 2rem 1rem 1.5rem 1rem;
+  background: #fff;
+  border-radius: 1.5rem;
+  max-width: 375px;
+  margin: 0 auto;
+  box-shadow: 0 2px 16px 0 #0001;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Novo cabeçalho do modal */
+.nova-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.nova-back-icon {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: #222;
+}
+.nova-header h2 {
+  font-size: 1.4rem;
+  font-weight: 500;
+  margin: 0;
+  color: #313136;
+}
+
+.nova-back-btn {
+  display: none;
+}
+
+/* FieldGroups: espaçamentos de bloco entre seções */
+.nova-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-bottom: 1rem;
+}
+
+.nova-label-input {
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+  color: #313136;
+  display: block;
+}
+.nova-input-text {
+  width: 100%;
+  margin: 0.2rem 0 0 0;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid #eeeeee;
+  border-radius: 0.7rem;
+  font-size: 1rem;
+  background: #fafaff;
+  color: #383850;
+}
+.nova-input-text::placeholder {
+  color: #b5b5c0;
+  opacity: 1;
+  font-weight: 400;
+}
+
+.nova-dias-semana-container {
+  margin-bottom: 1rem;
+}
+
+.nova-dias-label {
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  color: #313136;
+  display: block;
+}
+.nova-dias-buttons {
+  display: flex;
+  
+  gap: 0.4rem;
+  margin-top: 0.3rem;
+
+  flex-wrap: wrap;
+}
+.nova-dia-btn {
+  background: #D8D8DB;
+  color: #44474F;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  min-width: 50px;
+  padding: 0.55rem 0.6em;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  outline: none;
+}
+.nova-dia-btn.selected {
+  background-color: #675AF6;
+  color: #fff;
+}
+.nova-dia-btn:not(.selected) {
+  background: #D8D8DB;
+  color: #44474F;
+}
+
+.nova-horarios-ate {
+  margin: 0 .5em;
+}
+
+.nova-cores-container {
+  margin-bottom: 1rem;
+}
+
+.nova-cores-label {
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 0.0rem;
+  color: #313136;
+  display: block;
+}
+.nova-cores-helper {
+  color: #aaa;
+  font-size: 0.93rem;
+  margin-bottom: 0.5rem;
+  display: block;
+  font-weight: 400;
+}
+.nova-cores-colors {
+  display: flex;
+  flex-direction: row;
+  gap: 1.15rem;
+  margin: 0.7rem 0 0.4rem 0;
+  align-items: center;
+}
+.nova-cor-wrapper {
+  background: none;
+  border: none;
+  padding: 0;
+  position: relative;
+  outline: none;
+  cursor: pointer;
+  border-radius: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  width: 34px;
+  transition: box-shadow 0.17s;
+}
+.nova-cor-wrapper.selected {
+  box-shadow: 0 0 0 3px #e7e2ff, 0 0 0 2.5px #675AF6;
+}
+.nova-cor-circle {
+  display: block;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+}
+
+.nova-salvar-btn {
+  background: #675AF6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7em;
+  color: #fff;
+  border: none;
+  border-radius: 0.85rem;
+  width: 100%;
+  padding: 1rem 0;
+  font-size: 1.11rem;
+  font-weight: bold;
+  outline: none;
+  cursor: pointer;
+  box-shadow: 0 2px 16px 0 #675af625;
+  transition: background 0.15s;
+}
+.nova-salvar-btn:hover,
+.nova-salvar-btn:focus {
+  background: #5742e0;
+}

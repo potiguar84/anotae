@@ -1,16 +1,16 @@
 import db from "./db";
 
-export type DiaSemana = "SEGUNDA" | "TERCA" | "QUARTA" | "QUINTA" | "SEXTA";
+export type DiaSemana = "SEGUNDA" | "TERCA" | "QUARTA" | "QUINTA" | "SEXTA" | "SABADO" | "DOMINGO";
 
 export interface Materia {
-  id?: number;
+  id: number;
   nome: string;
-  diaSemana: DiaSemana[]; // agora array!
+  diaSemana: DiaSemana[];
   horarioInicio: string;
   horarioFim: string;
   professor?: string;
   alunoId: number;
-  cor?: string; // hexadecimal, exemplo: "#FF0000"
+  cor: string;
 }
 
 export interface INota {

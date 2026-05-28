@@ -73,12 +73,16 @@ export async function POST(req: NextRequest) {
       "SABADO",
       "DOMINGO",
     ];
-    if (!diasValidos.includes(diaSemana)) {
-      return NextResponse.json(
-        { error: "Dia da semana inválido." },
-        { status: 400 }
-      );
-    }
+
+    diaSemana.map((d: string) => {
+      if (!diasValidos.includes(d)) {
+        return NextResponse.json(
+          { error: "Dia da semana inválido." },
+          { status: 400 }
+        );
+      }
+
+    })
 
     // Criação da matéria
     const [id] = await db("materia").insert({
