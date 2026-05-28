@@ -102,8 +102,6 @@
 
 #card {
     width: 100%;
-
-    box-sizing: border-box;
     border-radius: 1em;
 
     background-color: #f0f0f0;

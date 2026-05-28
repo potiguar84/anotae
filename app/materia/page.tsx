@@ -255,7 +255,15 @@ export default function MateriaPage() {
       <div className="materias-list">
         {materias.sort((a, b) => b.id - a.id).map((m) => {
           return (
-            <div key={m.id} className="materia-item">
+            <div
+              key={m.id}
+              className="materia-item"
+              style={{ cursor: "pointer" }}
+              onClick={() =>
+                window.location.href = `/materia/${m.id}/notas?alunoId=${m.alunoId}`
+              }
+              title={`Ver notas de ${m.nome}`}
+            >
               <div className="materia-info">
                 <div
                   className="materia-color"
@@ -270,7 +278,7 @@ export default function MateriaPage() {
                   </div>
                 </div>
               </div>
-              <button className="materia-menu-btn">
+              <button className="materia-menu-btn" tabIndex={-1} onClick={e => e.stopPropagation()}>
                 <MoreVertical />
               </button>
             </div>
