@@ -1,41 +1,134 @@
+"use client";
+import Image from "next/image";
+import { useState } from "react";
+
 export default function LoginPage() {
+  const [showPassword, setShowPassword] = useState(false);
+
   return (
-    <main className="min-h-screen flex items-center justify-center bg-zinc-100">
-      <div className="w-full max-w-sm rounded-lg bg-white p-6 shadow">
-        <h1 className="mb-6 text-center text-2xl font-semibold">Login</h1>
+    <main className="min-h-screen bg-white flex flex-col justify-between bg-black">
+      {/* Conteúdo principal centralizado */}
+      <div className="flex flex-col items-center my-8">
+        {/* Logo */}
+        <div className="flex flex-col items-center mb-3">
+          <Image
+            src="/logo-anotae.png"
+            alt="Logo Anotaê"
+            width={150}
+            height={150}
+            className="mb-1 select-none pointer-events-none"
+            priority
+          />
+          <h1 className="text-4xl font-bold select-none">
+            Anota<span className="text-[#675AF6]">ê</span>
+          </h1>
+          <span className="text-zinc-400 mt-1 text-base">
+            Suas ideias organizadas.
+          </span>
+        </div>
 
-        <form className="space-y-4">
-          <div className="flex flex-col gap-1">
-            <label htmlFor="email" className="text-sm font-medium text-zinc-700">
-              E-mail
-            </label>
-            <input
-              id="email"
-              type="email"
-              className="h-10 rounded-md border border-zinc-300 px-3 text-sm outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500"
-              placeholder="seu@email.com"
-            />
+        <form className="w-[340px] flex flex-col gap-5 mt-2">
+          {/* Campo de e-mail */}
+          <div>
+            <label htmlFor="email" className="block text-zinc-800 text-sm mb-1">E-mail</label>
+            <div className="relative">
+              <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-zinc-400">
+                {/* Envelope Icon SVG */}
+                <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="M2 4l10 8 10-8" />
+                </svg>
+              </span>
+              <input
+                id="email"
+                type="email"
+                autoComplete="email"
+                className="w-full h-11 rounded-md border border-zinc-300 pl-10 pr-3 text-sm outline-none focus:border-[#675AF6] focus:ring-1 focus:ring-[#675AF6] placeholder:text-zinc-400"
+                placeholder="seu@email.com"
+              />
+            </div>
           </div>
 
-          <div className="flex flex-col gap-1">
-            <label htmlFor="password" className="text-sm font-medium text-zinc-700">
-              Senha
-            </label>
-            <input
-              id="password"
-              type="password"
-              className="h-10 rounded-md border border-zinc-300 px-3 text-sm outline-none focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500"
-              placeholder="••••••••"
-            />
+          {/* Campo de senha */}
+          <div>
+            <label htmlFor="password" className="block text-zinc-800 text-sm mb-1">Senha</label>
+            <div className="relative">
+              <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-zinc-400">
+                {/* Cadeado Icon SVG */}
+                <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <rect width="14" height="8" x="5" y="9" rx="2" />
+                  <path d="M12 17v-2" />
+                  <path d="M9 9V6a3 3 0 016 0v3" />
+                </svg>
+              </span>
+              <input
+                id="password"
+                type={showPassword ? "text" : "password"}
+                autoComplete="current-password"
+                className="w-full h-11 rounded-md border border-zinc-300 pl-10 pr-10 text-sm outline-none focus:border-[#675AF6] focus:ring-1 focus:ring-[#675AF6] placeholder:text-zinc-400"
+                placeholder="Digite sua senha"
+              />
+              <button
+                type="button"
+                tabIndex={-1}
+                className="absolute inset-y-0 right-0 flex items-center pr-3 text-zinc-400 hover:text-[#675AF6]"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+              >
+                {/* Olho/olho cortado SVG */}
+                {showPassword ? (
+                  // Eye Open
+                  <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                    <ellipse cx="12" cy="12" rx="8" ry="5" />
+                    <circle cx="12" cy="12" r="2" />
+                  </svg>
+                ) : (
+                  // Eye Closed
+                  <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                    <ellipse cx="12" cy="12" rx="8" ry="5" />
+                    <path d="M4 4l16 16" />
+                  </svg>
+                )}
+              </button>
+            </div>
           </div>
 
+          {/* Botão Entrar */}
           <button
             type="submit"
-            className="mt-2 h-10 w-full rounded-md bg-zinc-900 text-sm font-medium text-white hover:bg-zinc-800"
+            className="h-11 rounded-md bg-[#675AF6] hover:bg-[#5647E0] font-medium text-white text-base transition"
           >
             Entrar
           </button>
+
+          {/* Link Esqueceu a senha? */}
+          <a
+            href="#"
+            className="block text-center text-[#675AF6] font-medium text-sm hover:underline transition"
+          >
+            Esqueceu a senha?
+          </a>
         </form>
+
+        {/* Divisor OU e link criar conta */}
+        <div className="flex flex-col items-center mt-7 w-[340px]">
+          <div className="flex items-center w-full">
+            <hr className="flex-1 border-zinc-300" />
+            <span className="mx-3 text-zinc-400 text-sm select-none">ou</span>
+            <hr className="flex-1 border-zinc-300" />
+          </div>
+          <div className="mt-4 flex justify-center gap-2 text-zinc-400 text-sm">
+            <span>Nao tem conta?</span>
+            <a href="#" className="text-[#675AF6] font-medium hover:underline transition">Criar conta</a>
+          </div>
+        </div>
+      </div>
+
+      {/* Onda decorativa rodapé */}
+      <div className="w-full overflow-hidden">
+        <svg viewBox="0 0 500 90" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-28 block select-none">
+          <path d="M0,80 Q100,10 250,40 T500,50 L500,100 L0,100Z" fill="#BDB8F7" />
+        </svg>
       </div>
     </main>
   );
