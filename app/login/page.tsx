@@ -1,9 +1,36 @@
 "use client";
+import './page.css'
 import Image from "next/image";
 import { useState } from "react";
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [errorMsg, setErrorMsg] = useState("");
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setErrorMsg("");
+
+    try {
+      const res = await fetch("/api/aluno/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, senha: password }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error || "Erro desconhecido");
+
+      // Sucesso: você pode salvar o token (exemplo) e/ou redirecionar
+      alert("Login realizado com sucesso!");
+      // localStorage.setItem("token", data.token);
+      // Redirecionamento pode ser feito aqui caso deseje
+    } catch (err: any) {
+      setErrorMsg(err?.message || "Erro ao tentar login.");
+    }
+  }
 
   return (
     <main className="min-h-screen bg-white flex flex-col justify-between bg-black">
@@ -27,22 +54,17 @@ export default function LoginPage() {
           </span>
         </div>
 
-        <form className="w-[340px] flex flex-col gap-5 mt-2">
+        <form onSubmit={handleSubmit} className="w-[340px] flex flex-col gap-5 mt-2">
           {/* Campo de e-mail */}
           <div>
-            <label htmlFor="email" className="block text-zinc-800 text-sm mb-1">E-mail</label>
-            <div className="relative">
-              <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-zinc-400">
-                {/* Envelope Icon SVG */}
-                <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                  <rect width="20" height="16" x="2" y="4" rx="2" />
-                  <path d="M2 4l10 8 10-8" />
-                </svg>
-              </span>
+            <label htmlFor="email" className="block text-zinc-800 text-sm mb-8">E-mail</label>
+            <div>
               <input
                 id="email"
                 type="email"
                 autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 className="w-full h-11 rounded-md border border-zinc-300 pl-10 pr-3 text-sm outline-none focus:border-[#675AF6] focus:ring-1 focus:ring-[#675AF6] placeholder:text-zinc-400"
                 placeholder="seu@email.com"
               />
@@ -53,18 +75,12 @@ export default function LoginPage() {
           <div>
             <label htmlFor="password" className="block text-zinc-800 text-sm mb-1">Senha</label>
             <div className="relative">
-              <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-zinc-400">
-                {/* Cadeado Icon SVG */}
-                <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                  <rect width="14" height="8" x="5" y="9" rx="2" />
-                  <path d="M12 17v-2" />
-                  <path d="M9 9V6a3 3 0 016 0v3" />
-                </svg>
-              </span>
               <input
                 id="password"
                 type={showPassword ? "text" : "password"}
                 autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
                 className="w-full h-11 rounded-md border border-zinc-300 pl-10 pr-10 text-sm outline-none focus:border-[#675AF6] focus:ring-1 focus:ring-[#675AF6] placeholder:text-zinc-400"
                 placeholder="Digite sua senha"
               />
@@ -76,7 +92,7 @@ export default function LoginPage() {
                 aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
               >
                 {/* Olho/olho cortado SVG */}
-                {showPassword ? (
+                {/* {showPassword ? (
                   // Eye Open
                   <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                     <ellipse cx="12" cy="12" rx="8" ry="5" />
@@ -84,14 +100,21 @@ export default function LoginPage() {
                   </svg>
                 ) : (
                   // Eye Closed
-                  <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <svg className='' width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                     <ellipse cx="12" cy="12" rx="8" ry="5" />
                     <path d="M4 4l16 16" />
                   </svg>
-                )}
+                )} */}
               </button>
             </div>
           </div>
+
+          {/* Exibe mensagem de erro se houver */}
+          {errorMsg && (
+            <div className="text-red-500 text-sm text-center">
+              {errorMsg}
+            </div>
+          )}
 
           {/* Botão Entrar */}
           <button
@@ -102,23 +125,23 @@ export default function LoginPage() {
           </button>
 
           {/* Link Esqueceu a senha? */}
-          <a
+          {/* <a
             href="#"
             className="block text-center text-[#675AF6] font-medium text-sm hover:underline transition"
           >
             Esqueceu a senha?
-          </a>
+          </a> */}
         </form>
 
         {/* Divisor OU e link criar conta */}
         <div className="flex flex-col items-center mt-7 w-[340px]">
           <div className="flex items-center w-full">
-            <hr className="flex-1 border-zinc-300" />
-            <span className="mx-3 text-zinc-400 text-sm select-none">ou</span>
-            <hr className="flex-1 border-zinc-300" />
+            {/* <hr className="flex-1 border-zinc-300" /> */}
+            {/* <span className="mx-3 text-zinc-400 text-sm select-none">ou</span> */}
+            {/* <hr className="flex-1 border-zinc-300" /> */}
           </div>
-          <div className="mt-4 flex justify-center gap-2 text-zinc-400 text-sm">
-            <span>Nao tem conta?</span>
+          <div id='criar-conta' className="mt-5 flex justify-center gap-2 text-zinc-400 text-sm">
+            <span>Não tem conta?</span>
             <a href="#" className="text-[#675AF6] font-medium hover:underline transition">Criar conta</a>
           </div>
         </div>
