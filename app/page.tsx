@@ -7,6 +7,7 @@ import React, { useEffect, useState } from "react";
 import { Bell, BookOpen, FileText, PlusCircle, User, Home as H, Search } from "lucide-react";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { format } from "date-fns";
+import { MateriaComNotas } from "@/services/MateriaService";
 
 function Card({ color, icon, title, desc, diasSemana, lastDate } : {
   color: string,
@@ -56,7 +57,7 @@ const diaSemanaMap: Record<string, string> = {
 };
 
 export default function Home() {
-  const [materias, setMaterias] = useState<any[]>([]);
+  const [materias, setMaterias] = useState<MateriaComNotas[]>([]);
   const alunoId = 1; // ajuste para buscar o alunoId real quando disponível
 
   useEffect(() => {
@@ -104,19 +105,22 @@ export default function Home() {
         {/* Notes/Resumo Cards */}
         <div id="cards-container">
           <div id="cards-wrap">
-            {materias.map((m) => (
+            {materias.map((m) => {
+              const ultimaNota = m.notas.reduce((max, item) => item.id > max.id ? item : max, materias[0].notas[0])
+              return (
               <>
               <Card
                 key={m.id}
                 color={m.cor ?? "#CCCCCC"}
                 icon={<BookOpen color="#fff" />}
-                title={{ subject: m.nome, name: m.titulo ?? "Professor" }}
-                desc={m.texto}
-                lastDate={format(m.dataCriacao, "MM/dd/yyyy")}
+                title={{ subject: m.nome, name: ultimaNota.titulo ?? "Professor" }}
+                desc={ultimaNota.texto}
+                lastDate={format(ultimaNota.dataCriacao, "MM/dd/yyyy")}
                 diasSemana={m.diaSemana}
               />
               </>
-            ))}
+            )
+            })}
           </div>
         </div>
 
