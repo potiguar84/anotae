@@ -48,13 +48,6 @@ export async function up(knex: Knex): Promise<void> {
     t.timestamp("dataAtualizacao").defaultTo(knex.fn.now());
 
     t
-      .integer("alunoId")
-      .unsigned()
-      .references("id")
-      .inTable("aluno")
-      .onDelete("CASCADE");
-
-    t
       .integer("materiaId")
       .unsigned()
       .references("id")
