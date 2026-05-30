@@ -1,4 +1,5 @@
 import "./globals.css";
+import BottomNav from "./components/BottomNav";
 
 export const metadata = {
   title: "App",
@@ -12,7 +13,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-BR">
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <BottomNav />
+      </body>
     </html>
   );
 }

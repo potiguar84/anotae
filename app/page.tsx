@@ -121,7 +121,7 @@ export default function Home() {
         </div>
 
         {/* Bottom Nav */}
-        <nav>
+        {/* <nav>
           <a href="#">
             <H />
             <span>Início</span>
@@ -141,7 +141,7 @@ export default function Home() {
             <User />
             <span>Perfil</span>
           </a>
-        </nav>
+        </nav> */}
       
     </ProtectedRoute>
   );
