@@ -1,20 +1,24 @@
+
 "use client";
 import "./globals.css"
 import "./style.css";
 
+import React, { useEffect, useState } from "react";
 import { Bell, BookOpen, FileText, PlusCircle, User, Home as H, Search } from "lucide-react";
 import { ProtectedRoute } from "./components/ProtectedRoute";
+import { format } from "date-fns";
 
 function Card({ color, icon, title, desc, diasSemana, lastDate } : {
   color: string,
   icon: any,
   title: Record<'subject' | 'name', string>,
   desc: string,
-  diasSemana: any,
+  diasSemana: string[],
   lastDate: string
 }) {
 
-  const formatedDesc = desc.substring(0, 80)
+  const formatedDesc = desc?.substring(0, 80) ?? '';
+
   return (
     <div id="card">
       <div className="card-icon" style={{backgroundColor: color}}>
@@ -27,11 +31,11 @@ function Card({ color, icon, title, desc, diasSemana, lastDate } : {
         <div className="card-title">{title.name}</div>
         <div className="card-desc">{formatedDesc}...</div>
         <div className="card-footer">
-          <div className="card-date">Última nota: <span>{lastDate}</span></div>
+          <div className="card-date">Última nota:<span>&nbsp;{lastDate}</span></div>
           <div className="card-dias-semana">
             {diasSemana.map((chip: string) => (
               <span key={chip} style={{backgroundColor: color}}>
-                {chip}
+                {diaSemanaMap[chip]}
               </span>
             ))}
           </div>
@@ -41,7 +45,33 @@ function Card({ color, icon, title, desc, diasSemana, lastDate } : {
   );
 }
 
+const diaSemanaMap: Record<string, string> = {
+  "SEGUNDA": "SEG",
+  "TERCA": "TER",
+  "QUARTA": "QUA",
+  "QUINTA": "QUI",
+  "SEXTA": "SEX",
+  "SABADO": "SAB",
+  "DOMINGO": "DOM",
+};
+
 export default function Home() {
+  const [materias, setMaterias] = useState<any[]>([]);
+  const alunoId = 1; // ajuste para buscar o alunoId real quando disponível
+
+  useEffect(() => {
+    async function fetchMaterias() {
+      try {
+        const res = await fetch(`/api/materia?alunoId=${alunoId}`);
+        const data = await res.json();
+        setMaterias(data.materias || []);
+      } catch (error) {
+        console.error("Erro ao carregar matérias:", error);
+      }
+    }
+    fetchMaterias();
+  }, []);
+
   return (
     <ProtectedRoute>
 
@@ -74,38 +104,19 @@ export default function Home() {
         {/* Notes/Resumo Cards */}
         <div id="cards-container">
           <div id="cards-wrap">
-          <Card
-            color="#675AF6"
-            icon={<BookOpen color="#fff" />}
-            title={{ subject: "Banco de Dados", name: "Normalização" }}
-            desc="Resumo sobre as formas normais e como aplicá-las em um banco de dados relacional. Lorem ipsum dolor sit amet."
-            lastDate="21/04/2024"
-            diasSemana={["Seg", "Ter"]}
-          />
-          <Card
-            color="#46B17E"
-            icon={<BookOpen color="#fff" />}
-            title={{ subject: "Inteligência Artificial", name: "Ética em IA" }}
-            desc="Discussão sobre os principais dilemas éticos da IA e os desafios morais. Lorem ipsum."
-            lastDate="20/04/2024"
-            diasSemana={["Seg", "Qui"]}
-          />
-          <Card
-            color="#FFA940"
-            icon={<BookOpen color="#fff" />}
-            title={{ subject: "Engenharia de Software", name: "Padrões de Projeto" }}
-            desc="Resumo dos principais padrões de projeto: Singleton, Factory... Lorem ipsum dolor sit amet."
-            lastDate="19/04/2024"
-            diasSemana={["Qua", "Sab"]}
-          />
-          <Card
-            color="#7B93FF"
-            icon={<BookOpen color="#fff" />}
-            title={{ subject: "Estruturas de Dados", name: "Árvores AVL" }}
-            desc="Propriedades e operações em árvores AVL com exemplos. Lorem ipsum dolor sit amet."
-            lastDate="18/04/2024"
-            diasSemana={["Seg", "Sex"]}
-          />
+            {materias.map((m) => (
+              <>
+              <Card
+                key={m.id}
+                color={m.cor ?? "#CCCCCC"}
+                icon={<BookOpen color="#fff" />}
+                title={{ subject: m.nome, name: m.titulo ?? "Professor" }}
+                desc={m.texto}
+                lastDate={format(m.dataCriacao, "MM/dd/yyyy")}
+                diasSemana={m.diaSemana}
+              />
+              </>
+            ))}
           </div>
         </div>
 
