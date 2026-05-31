@@ -22,6 +22,9 @@ const config: { [key: string]: Knex.Config } = {
       extension: "ts",
       directory: path.resolve(__dirname, "services/migrations"),
     },
+    seeds: {
+      directory: path.resolve(__dirname, "services/seeds")
+    }
   },
 };
 
