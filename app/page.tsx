@@ -2,7 +2,7 @@
 import "./globals.css"
 import "./style.css";
 
-import { Bell, BookOpen, FileText, PlusCircle, User, Home as H } from "lucide-react";
+import { Bell, BookOpen, FileText, PlusCircle, User, Home as H, Search } from "lucide-react";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 
 function Card({ color, icon, title, desc, diasSemana, lastDate } : {
@@ -46,12 +46,11 @@ export default function Home() {
     <ProtectedRoute>
 
       {/* Top bar */}
-        <div className="flex justify-between">
-          <div></div>
-          <div className="flex items-center gap-x-[20]">
-            <Bell className="w-6 h-6 text-zinc-700" />
-            <User className="w-6 h-6 text-zinc-700" />
-          </div>
+        <div id="top-bar">
+          <div>
+            <Bell />
+            <User />
+            </div>
         </div>
 
       <div id="input-container">
@@ -59,6 +58,7 @@ export default function Home() {
           <input  
           placeholder="Pesquisar notas..."
           />
+            <Search id="search-icon"/>
 
         </div>
 
