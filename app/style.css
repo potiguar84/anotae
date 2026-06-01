@@ -168,11 +168,11 @@ nav > a > span {
 nav > a > svg {
     width: 1.5em;
     height: auto;
-    color: #5C4AE8;
 }
 
 #nav-plus-icon {
     width: 5em;
+    color: #5C4AE8;
     fill: #5C4AE8;
 }
 
