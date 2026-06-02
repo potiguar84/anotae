@@ -1,9 +1,13 @@
 "use client";
-import './page.css'
+import React from "react";
+import "./page.css";
 import Image from "next/image";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
+  const router = useRouter();
+
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -23,17 +27,22 @@ export default function LoginPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error || "Erro desconhecido");
 
-      // Sucesso: você pode salvar o token (exemplo) e/ou redirecionar
-      alert("Login realizado com sucesso!");
-      // localStorage.setItem("token", data.token);
-      // Redirecionamento pode ser feito aqui caso deseje
+      if (!data?.token) {
+        throw new Error("Token de sessão não retornado pelo servidor.");
+      }
+
+      // 1. Salva token no localStorage
+      localStorage.setItem("auth_token", data.token);
+
+      // 2. Redireciona para home
+      router.push("/");
     } catch (err: any) {
       setErrorMsg(err?.message || "Erro ao tentar login.");
     }
   }
 
   return (
-    <main className="min-h-screen bg-white flex flex-col justify-between bg-black">
+    <div className="min-h-screen bg-white flex flex-col justify-between bg-black">
       {/* Conteúdo principal centralizado */}
       <div className="flex flex-col items-center my-8">
         {/* Logo */}
@@ -142,7 +151,12 @@ export default function LoginPage() {
           </div>
           <div id='criar-conta' className="mt-5 flex justify-center gap-2 text-zinc-400 text-sm">
             <span>Não tem conta?</span>
-            <a href="#" className="text-[#675AF6] font-medium hover:underline transition">Criar conta</a>
+            <a
+              href="/registro-usuario"
+              className="text-[#675AF6] font-medium hover:underline transition"
+            >
+              Criar conta
+            </a>
           </div>
         </div>
       </div>
@@ -153,6 +167,6 @@ export default function LoginPage() {
           <path d="M0,80 Q100,10 250,40 T500,50 L500,100 L0,100Z" fill="#BDB8F7" />
         </svg>
       </div>
-    </main>
+    </div>
   );
 }

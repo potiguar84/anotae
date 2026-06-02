@@ -1,5 +1,12 @@
+"use client";
+
+import React from "react";
+import { ProtectedRoute } from "./components/ProtectedRoute";
+
 export default function Home() {
   return (
-    <div>Home</div>
+    <ProtectedRoute>
+      <div>Homse</div>
+    </ProtectedRoute>
   );
 }
