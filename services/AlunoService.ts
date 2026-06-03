@@ -1,3 +1,5 @@
+
+
 import db from "./db";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
@@ -18,7 +20,7 @@ class AlunoService {
    * Cria um novo aluno na base de dados.
    */
   async criarAluno({ nome, email, senhaHash }: Omit<Aluno, "id" | "dataCadastro">): Promise<number> {
-    const [id] = await db("aluno").insert({ nome, email, senhaHash }).returning("id");
+    const [id] = await db("aluno").insert({ nome, email, senhaHash: bcrypt.hash(senhaHash, 10) }).returning("id");
     return typeof id === "object" && id.id ? id.id : id;
   }
 
@@ -27,7 +29,7 @@ class AlunoService {
    */
   async login(email: string, senha: string): Promise<{ token: string; expiresAt: Date; alunoId: number }> {
     const aluno = await db("aluno").where({ email }).first();
-    if (!aluno) throw new Error("Aluno ou senha inválidos");
+    if (!aluno) throw new Error("Aluno ou senha inválidos");  
 
     const senhaValida = await bcrypt.compare(senha, aluno.senhaHash);
     if (!senhaValida) throw new Error("Aluno ou senha inválidos");

@@ -1,0 +1,26 @@
+input {
+    height: 40px;
+    margin-bottom: 20px;
+
+    /* border: none; */
+    /* border-color: #fdfdfd; */
+}
+
+button {
+    color: white;
+    font-weight: bolder;
+
+    height: 50px;
+}
+
+button > svg {
+    color: black;
+}
+
+label {
+    margin-bottom: 8px;
+}
+
+#criar-conta {
+    margin-top: 20px;
+}
