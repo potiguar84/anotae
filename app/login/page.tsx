@@ -13,6 +13,15 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
 
+  React.useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const token = localStorage.getItem("auth_token");
+    if (token) {
+      router.replace("/");
+    }
+  }, [router]);
+
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setErrorMsg("");
