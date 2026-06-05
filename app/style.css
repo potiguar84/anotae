@@ -12,10 +12,11 @@ input {
     align-items: center;
 }
 
-#input-container>input {
+#input-container> input {
     width: 80%;
 
     padding-left: 1em;
+    border: 1px solid #ECECEB
 }
 
 #welcome-container {
