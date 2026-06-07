@@ -12,6 +12,11 @@ export interface Materia {
   alunoId: number;
 }
 
+export interface MateriaComNotas extends Materia {
+  notasCount: number;
+  ultimaNotaData: Date | null;
+}
+
 class MateriaService {
   /**
    * Cria uma nova matéria associada a um aluno.
@@ -30,6 +35,38 @@ class MateriaService {
       .returning("id");
 
     return typeof id === "object" && (id as any).id ? (id as any).id : (id as number);
+  }
+
+  /**
+   * Lista todas as matérias de um aluno, trazendo o número de notas da matéria e a data da última nota.
+   */
+  async listarMateriasPorAlunoComStats(alunoId: number): Promise<MateriaComNotas[]> {
+    const materias = await db("materia as m")
+      .leftJoin("nota as n", "n.materiaId", "m.id")
+      .select(
+        "m.id",
+        "m.nome",
+        "m.diaSemana",
+        "m.horarioInicio",
+        "m.horarioFim",
+        "m.professor",
+        "m.alunoId"
+      )
+      .where("m.alunoId", alunoId)
+      .groupBy("m.id")
+      .orderBy("m.diaSemana")
+      .orderBy("m.horarioInicio")
+      .select(
+        db.raw("COUNT(n.id)::int as notasCount"),
+        db.raw("MAX(n.dataCriacao) as ultimaNotaData")
+      );
+
+    // retorno padronizado: ultimaNotaData pode vir como string/null. Converter para Date/null.
+    return materias.map((materia: any) => ({
+      ...(materia as Materia),
+      notasCount: materia.notascount ?? 0,
+      ultimaNotaData: materia.ultimanotadata ? new Date(materia.ultimanotadata) : null,
+    }));
   }
 }
 
