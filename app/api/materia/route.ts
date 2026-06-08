@@ -1,5 +1,39 @@
 import { NextRequest, NextResponse } from "next/server";
+import MateriaService from "@/services/MateriaService";
 import db from "@/services/db";
+
+// Buscar todas as matérias com stats (GET)
+export async function GET(req: NextRequest) {
+  try {
+    const { searchParams } = new URL(req.url);
+    const alunoIdParam = searchParams.get("alunoId");
+
+    if (!alunoIdParam) {
+      return NextResponse.json(
+        { error: "alunoId é obrigatório." },
+        { status: 400 }
+      );
+    }
+
+    const alunoId = Number(alunoIdParam);
+    if (Number.isNaN(alunoId)) {
+      return NextResponse.json(
+        { error: "alunoId inválido." },
+        { status: 400 }
+      );
+    }
+
+    const materias = await MateriaService.listarMateriasPorAlunoComStats(alunoId);
+
+    return NextResponse.json({ materias });
+  } catch (e: any) {
+    console.error("[API][GET] /api/materia error:", e);
+    return NextResponse.json(
+      { error: e?.message || "Erro ao buscar matérias." },
+      { status: 500 }
+    );
+  }
+}
 
 // Criação de nova matéria (POST)
 export async function POST(req: NextRequest) {
@@ -62,6 +96,7 @@ export async function POST(req: NextRequest) {
       id: typeof id === "object" && id.id ? id.id : id,
     });
   } catch (e: any) {
+    console.error("[API][POST] /api/materia error:", e);
     return NextResponse.json(
       { error: e?.message || "Erro ao criar matéria." },
       { status: 500 }
