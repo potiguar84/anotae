@@ -8,7 +8,7 @@ export default function BottomNav() {
         <H />
         <span>Início</span>
       </a>
-      <a href="#">
+      <a href="/materia">
         <BookOpen />
         <span>Matérias</span>
       </a>
