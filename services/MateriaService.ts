@@ -13,12 +13,18 @@ export interface Materia {
   cor?: string; // hexadecimal, exemplo: "#FF0000"
 }
 
-export interface MateriaComNotas extends Omit<Materia, "diaSemana"> {
-  diaSemana: DiaSemana[];
-  notasCount: number;
-  ultimaNotaData: Date | null;
-  ultimaNotaTitulo: string | null;
-  ultimoConteudoNota: string | null;
+export interface INota {
+      id: number,
+      titulo: string,
+      texto: string,
+      dataCriacao: Date,
+      dataAtualizacao: Date,
+      alunoId: number,
+      materiaId: number,
+    }
+
+export interface MateriaComNotas extends Materia {
+  notas: Array<INota>
 }
 
 class MateriaService {
@@ -48,49 +54,24 @@ class MateriaService {
    */
 
   async listarMateriasPorAlunoComStats(alunoId: number): Promise<MateriaComNotas[]> {
-    const materias = await db("materia as m")
-      .leftJoin("nota as n", "n.materiaId", "m.id")
-      .select(
-        "m.id",
-        "m.nome",
-        "m.diaSemana",
-        "m.horarioInicio",
-        "m.horarioFim",
-        "m.professor",
-        "m.alunoId",
-        "m.cor",
-        "n.*",
-      )
-      .where("m.alunoId", alunoId)
-      // .orderBy("m.diaSemana")
-      // .orderBy("m.horarioInicio")
-      // .select(
-      //   db.raw("COUNT(n.id)::int as notasCount"),
-      //   db.raw('MAX("n"."dataCriacao") as "ultimaNotaData"'),
-      //   db.raw(`(
-      //     SELECT nt.titulo 
-      //     FROM nota nt 
-      //     WHERE nt.materiaId = m.id
-      //     ORDER BY nt.dataCriacao DESC 
-      //     LIMIT 1
-      //   ) as ultimaNotaTitulo`),
-      //   db.raw(`(
-      //     SELECT LEFT(nt.texto, 50)
-      //     FROM nota nt
-      //     WHERE nt.materiaId = m.id
-      //     ORDER BY nt.dataCriacao DESC
-      //     LIMIT 1
-      //   ) as ultimoConteudoNota`)
-      // );
+    const materias: Array<MateriaComNotas> = 
+      await db("materia as m")
+        .leftJoin("nota as n", "n.materiaId", "m.id")
+        .where("m.alunoId", alunoId)
+        .groupBy("m.id")
+        .select(
+          "m.*",
+          db.raw(`
+            COALESCE(
+              json_agg(n.*) FILTER (WHERE n.id IS NOT NULL),
+              '[]'
+            ) as notas
+          `)
+        );
+
+        return materias
 
     // retorno padronizado: ultimaNotaData pode vir como string/null. Converter para Date/null.
-    return materias.map((materia: any) => ({
-      ...(materia as Materia),
-      notasCount: materia.notascount ?? 0,
-      ultimaNotaData: materia.ultimanotadata ? new Date(materia.ultimanotadata) : null,
-      ultimaNotaTitulo: materia.ultimanotatitulo ?? null,
-      ultimoConteudoNota: materia.ultimocontenudonota ?? null,
-    }));
   }
 }
 
