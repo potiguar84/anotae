@@ -18,6 +18,10 @@
     "seed:run": "npm run knex:run -- seed:run --debug"
   },
   "dependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "bcryptjs": "^3.0.3",
+    "jsonwebtoken": "^9.0.3",
     "knex": "^3.2.10",
     "next": "16.2.6",
     "pg": "^8.21.0",
