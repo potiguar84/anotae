@@ -1,3 +1,12 @@
+# Anotae
+
+Anotae é uma aplicação web para organização de estudos, permitindo que alunos registrem matérias, criem anotações e visualizem notas de forma simples e rápida.  
+O foco do projeto é facilitar o acompanhamento do conteúdo estudado, oferecendo uma interface amigável para navegar entre matérias, notas e anotações.
+
+<!-- Observação: neste projeto, ferramentas de IA foram utilizadas APENAS para documentação e testes, não para implementação da lógica principal da aplicação. -->
+
+---
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
